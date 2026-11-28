@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Project preview</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A robot-use agent and its local RoboDojo Sim Agent Track pilot, with a multi-camera rollout gallery.">
+  <meta name="theme-color" content="#141c1a">
+  <link rel="icon" type="image/png" href="./assets/mark.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap topbar">
+      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-site-name></span></a>
+      <nav aria-label="Primary">
+        <a href="#results">Results</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#versions">Versions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span aria-hidden="true"></span>RoboDojo Sim · Agent Track</p>
+          <h1 id="title" data-site-name></h1>
+          <p class="method" id="method"></p>
+          <div class="hero-actions">
+            <a class="button primary" href="#gallery">Explore rollouts</a>
+            <a class="button outline" href="#results">View pilot results</a>
+          </div>
+          <ul class="resources" id="resources" aria-label="Project resources"></ul>
+        </div>
+        <figure class="demo">
+          <div class="demo-frame">
+            <img id="demo-image" width="640" height="480" fetchpriority="high" alt="">
+            <button type="button" class="demo-trigger" id="demo-trigger" aria-label="Play the representative demo" disabled>
+              <span class="play-icon" aria-hidden="true"></span>
+            </button>
+            <span class="camera-tag">Head camera</span>
+          </div>
+          <figcaption>
+            <div><strong id="demo-task">Representative demo</strong><span id="demo-context"></span></div>
+            <span id="demo-result"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section results" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div>
+            <h2 id="results-title">Pilot results</h2>
+            <p class="pilot-status" id="pilot-status"></p>
+          </div>
+          <a class="subtle-link" id="protocol-link">RoboDojo protocol</a>
+        </header>
+        <dl class="metrics" id="metrics"></dl>
+        <div class="dimensions" id="dimensions" aria-label="Pilot results by dimension"></div>
+        <p class="scoring-note">The overall score and strict success rate weight each of the four dimensions equally. Strict success uses the evaluator’s binary outcome. Generalization combines standard and randomized layouts.</p>
+      </div>
+    </section>
+
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div>
+            <h2 id="gallery-title">Rollout gallery</h2>
+            <p id="gallery-description">Explore the scored episodes from the local pilot.</p>
+          </div>
+          <a class="subtle-link" id="gallery-dataset" hidden>Open team dataset</a>
+        </header>
+        <div class="gallery-panel">
+          <form class="filters" id="filters" role="search" aria-label="Filter rollout gallery">
+            <label class="search-field">Search
+              <input type="search" id="search" placeholder="Task, layout or batch" autocomplete="off">
+            </label>
+            <label>Dimension
+              <select id="dimension"><option value="">All dimensions</option></select>
+            </label>
+            <label>Layout variant
+              <select id="variant">
+                <option value="">All variants</option>
+                <option>Standard</option>
+                <option>Randomized</option>
+              </select>
+            </label>
+            <label>Outcome
+              <select id="outcome">
+                <option value="">All outcomes</option>
+                <option value="success">Strict success</option>
+                <option value="failure">Failure</option>
+              </select>
+            </label>
+          </form>
+          <p id="gallery-loading" class="gallery-loading" role="status">Loading pilot records…</p>
+          <div class="episode-table" id="episode-table" hidden>
+            <div class="episode-head" aria-hidden="true">
+              <span>Task</span><span>Layout</span><span>Batch</span><span>Score / 100</span><span>Outcome</span>
+            </div>
+            <ol class="episode-list" id="episode-list"></ol>
+            <p class="empty-state" id="empty-state" hidden>No episodes match these filters.</p>
+          </div>
+          <div class="pagination">
+            <p id="result-count" role="status"></p>
+            <div>
+              <button class="button pager" id="prev" type="button" disabled>Previous</button>
+              <button class="button pager" id="next" type="button" disabled>Next</button>
+            </div>
+          </div>
+        </div>
+        <p class="dataset-note" id="dataset-note"></p>
+      </div>
+    </section>
+
+    <section class="section versions" id="versions" aria-labelledby="versions-title">
+      <div class="wrap">
+        <header class="section-heading"><h2 id="versions-title">Project versions</h2></header>
+        <div class="version-grid">
+          <article class="version">
+            <span class="version-status">Research paper</span>
+            <h3>V1</h3>
+            <p id="paper-title"></p>
+            <p class="version-detail">The academic study on learning and reusing manipulation skills across benchmarks and robot embodiments.</p>
+            <a id="version-paper" class="subtle-link">Read the paper</a>
+          </article>
+          <article class="version current">
+            <span class="version-status">Current</span>
+            <h3>Preview</h3>
+            <p>A separate robot-use agent implementation and the local RoboDojo pilot shown here.</p>
+            <a class="subtle-link" href="#results">See pilot results</a>
+          </article>
+          <article class="version">
+            <span class="version-status">Coming soon</span>
+            <h3>Release</h3>
+            <p>Public release of the Preview implementation and its companion dataset.</p>
+          </article>
+        </div>
+
+        <div class="credits" id="credits">
+          <div>
+            <h3>Authors &amp; contributions</h3>
+            <dl class="byline">
+              <div><dt>V1 paper</dt><dd id="paper-authors"></dd></div>
+              <div><dt>Preview</dt><dd id="preview-authors"></dd></div>
+            </dl>
+            <p id="contributions"></p>
+          </div>
+          <div>
+            <h3>Citation</h3>
+            <details class="citation">
+              <summary>V1 paper BibTeX</summary>
+              <pre id="bibtex"></pre>
+            </details>
+            <p id="preview-citation"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><span data-site-name></span><a href="#top">Back to top</a></div>
+  </footer>
+
+  <dialog id="episode-dialog" aria-labelledby="episode-title">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <div><p class="dialog-kicker" id="episode-dimension"></p><h2 id="episode-title"></h2></div>
+        <form method="dialog"><button class="button pager" aria-label="Close episode" type="submit">Close</button></form>
+      </div>
+      <dl class="episode-meta" id="episode-meta"></dl>
+      <div id="camera-controls" class="camera-controls" role="group" aria-label="Camera view"></div>
+      <div id="player-slot"></div>
+      <p class="player-note" id="player-note" role="status"></p>
+    </div>
+  </dialog>
+  <noscript><p class="noscript">JavaScript is required to load the pilot scores and rollout gallery. <a href="https://arxiv.org/abs/2611.26376">Read the V1 paper</a>.</p></noscript>
+</body>
+</html>
