@@ -29,6 +29,10 @@ button:disabled { cursor: default; }
 /* Top bar */
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 72px; }
 .wordmark { font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
+.crumbs { display: flex; align-items: baseline; gap: .55rem; white-space: nowrap; }
+.lab-link { color: var(--muted); text-decoration: none; }
+.lab-link:hover { color: var(--ink); }
+.crumb-sep { color: var(--faint); }
 .brand-mark { display: none; }
 .topbar nav { display: flex; gap: 1.75rem; font-size: .9rem; }
 .topbar nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
@@ -262,7 +266,10 @@ dialog::backdrop { background: rgb(255 255 255 / .8); backdrop-filter: blur(6px)
 }
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 40px); }
+  .topbar { flex-wrap: wrap; row-gap: .35rem; padding: .9rem 0; min-height: 0; }
   .topbar nav { gap: .9rem; font-size: .8rem; }
+  .lab-long { display: none; }
+  .foot .wrap { flex-direction: column; justify-content: center; align-items: flex-start; gap: .35rem; padding: 1.25rem 0; }
   .dim-head, .episode-head { display: none; }
   .dim-row { grid-template-columns: 1fr auto; gap: .35rem 1rem; }
   .dim-score { grid-column: 1 / -1; grid-row: 2; }
