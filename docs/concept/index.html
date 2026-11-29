@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Proof of Concept</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The UniCraft proof of concept tests whether manipulation skills learned across heterogeneous settings can be reused on new robots, benchmarks, and agent models.">
+  <meta name="theme-color" content="#141c1a">
+  <link rel="icon" type="image/png" href="../assets/mark.png">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="module" src="../release.js"></script>
+  <script type="module" src="./paper.js"></script>
+</head>
+<body data-release="concept">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap topbar">
+      <a class="wordmark" href="../"><span class="brand-mark" aria-hidden="true"></span><span data-brand>UniCraft</span></a>
+      <nav aria-label="Releases">
+        <a href="../">Agent Preview</a>
+        <a href="./" aria-current="page">Proof of Concept</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <p class="release-meta">Proof of Concept <span aria-hidden="true">·</span> <time data-release-date></time></p>
+        <h1 class="release-title concept-title" id="title" data-release-name>Proof of Concept</h1>
+        <p class="paper-title" id="paper-title">Alignment Drives Reuse</p>
+        <p class="method concept-lead">Can robot skills learned from different tasks and embodiments transfer to new robots, benchmarks, and agent models?</p>
+        <p class="paper-authors" id="paper-authors"></p>
+        <div class="hero-actions">
+          <a class="button primary" data-paper-link href="https://arxiv.org/abs/2611.26376v1">Read the paper</a>
+          <a class="button outline" href="#transfer">View transfer results</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" id="transfer" aria-labelledby="transfer-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div>
+            <h2 id="transfer-title">Zero-shot transfer</h2>
+            <p>The paper freezes the skills and orchestration policy learned with GPT-6 Astra. Native adapters connect them to new robots.</p>
+          </div>
+          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.SS4">Paper §4.4</a>
+        </header>
+        <dl class="metrics">
+          <div class="metric"><dt>New robot embodiments</dt><dd>4</dd></div>
+          <div class="metric"><dt>Unseen benchmarks</dt><dd>2</dd></div>
+          <div class="metric"><dt>Additional agent models</dt><dd>5</dd></div>
+        </dl>
+        <div class="paper-table">
+          <table>
+            <caption>Selected transfer results with GPT-6 Astra</caption>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Evaluation setup</th><th scope="col">Success</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">RoboTwin 2.0</th><td>Dual ARX-X5 · 10 held-out tasks · 50 rollouts</td><td>74.0%</td></tr>
+              <tr><th scope="row">robosuite</th><td>Sawyer, Baxter, and Tiago · 150 rollouts · 2,000 steps</td><td>66.7%</td></tr>
+              <tr><th scope="row">RoboDojo</th><td>Dual ARX-X5 · 42 tasks · five repeats per task at seed and layout 0</td><td>54.8% <small>(115/210)</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scoring-note">On robosuite, GPT-6.1 Sol reached 67.3% at the same 2,000-step budget using the frozen Astra skills and policy. All evaluations were conducted in simulation.</p>
+
+        <div class="paper-table">
+          <table>
+            <caption>RoboDojo fixed-layout transfer by task group</caption>
+            <thead><tr><th scope="col">Task group</th><th scope="col">Success</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Generalization</th><td>46.7%</td></tr>
+              <tr><th scope="row">Precision</th><td>62.5%</td></tr>
+              <tr><th scope="row">Long-Horizon</th><td>42.5%</td></tr>
+              <tr><th scope="row">Memory</th><td>76.7%</td></tr>
+              <tr><th scope="row">Open</th><td>55.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scoring-note">These are the paper’s fixed-layout transfer results. The <a href="../#results">Agent Preview pilot</a> uses a separate implementation and evaluation setup.</p>
+      </div>
+    </section>
+
+    <section class="section gallery" id="generalization" aria-labelledby="generalization-title">
+      <div class="wrap">
+        <header class="section-heading">
+          <div>
+            <h2 id="generalization-title">Learning and generalization</h2>
+            <p>Each agent model learned one shared set of skills from 2,700 interleaved rollouts across three source benchmarks and six robot embodiments.</p>
+          </div>
+          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.T2">Paper Table 2</a>
+        </header>
+        <div class="paper-table generalization-table" role="region" aria-label="Full-task success table" tabindex="0">
+          <table>
+            <caption>Full-task success on unseen scenarios and held-out tasks</caption>
+            <thead><tr><th scope="col">Agent model</th><th scope="col">LIBERO-PRO</th><th scope="col">RoboTwin 2.0</th><th scope="col">RoboCasa365</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GPT-6 Astra</th><td>86.00%</td><td>89.25%</td><td>37.50%</td></tr>
+              <tr><th scope="row">Gemini 3.8 Flash</th><td>77.00%</td><td>61.25%</td><td>19.38%</td></tr>
+              <tr><th scope="row">DeepSeek-V4.1-Flash</th><td>55.00%</td><td>42.00%</td><td>6.88%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="scoring-note">The study aligns geometry, task descriptions, and robot interfaces. A reviser uses execution feedback to refine shared programmatic skills and their orchestration. Foundation model weights stay fixed throughout.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="credits-title">
+      <div class="wrap">
+        <header class="section-heading"><h2 id="credits-title">Contributions and citation</h2></header>
+        <div class="credits">
+          <div>
+            <h3>Author contributions</h3>
+            <p>Ziyue Wang led the work and ran the main experiments. Yaopeng Yang improved the implementation and ran the DeepSeek experiments. Liyi Zhou helped develop the research direction and advised the project. All three contributed to the paper.</p>
+          </div>
+          <div>
+            <h3>Citation</h3>
+            <p><a class="subtle-link" data-paper-link href="https://arxiv.org/abs/2611.26376v1">arXiv:2611.26376v1</a></p>
+            <details class="citation" id="paper-citation" hidden>
+              <summary>BibTeX</summary>
+              <pre id="bibtex"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap"><span data-brand>UniCraft</span><a href="../">Explore the Agent Preview</a></div>
+  </footer>
+</body>
+</html>

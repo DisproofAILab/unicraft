@@ -2,23 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Project preview</title>
+  <title>Agent Preview</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A robot-use agent and its local RoboDojo Sim Agent Track pilot, with a multi-camera rollout gallery.">
   <meta name="theme-color" content="#141c1a">
   <link rel="icon" type="image/png" href="./assets/mark.png">
   <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./release.js"></script>
   <script type="module" src="./app.js"></script>
 </head>
-<body>
+<body data-release="preview">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap topbar">
-      <a class="wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span><span data-site-name></span></a>
-      <nav aria-label="Primary">
-        <a href="#results">Results</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#versions">Versions</a>
+      <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"></span><span data-brand>UniCraft</span></a>
+      <nav aria-label="Releases">
+        <a href="./" aria-current="page">Agent Preview</a>
+        <a href="./concept/">Proof of Concept</a>
       </nav>
     </div>
   </header>
@@ -27,8 +27,8 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true"></span>RoboDojo Sim · Agent Track</p>
-          <h1 id="title" data-site-name></h1>
+          <p class="release-meta">Solution Preview <span aria-hidden="true">·</span> <time data-release-date></time></p>
+          <h1 class="release-title" id="title" data-release-name>Agent Preview</h1>
           <p class="method" id="method"></p>
           <div class="hero-actions">
             <a class="button primary" href="#gallery">Explore rollouts</a>
@@ -119,45 +119,19 @@
       </div>
     </section>
 
-    <section class="section versions" id="versions" aria-labelledby="versions-title">
+    <section class="section" id="credits" aria-labelledby="credits-title">
       <div class="wrap">
-        <header class="section-heading"><h2 id="versions-title">Project versions</h2></header>
-        <div class="version-grid">
-          <article class="version">
-            <span class="version-status">Research paper</span>
-            <h3>V1</h3>
-            <p id="paper-title"></p>
-            <p class="version-detail">The academic study on learning and reusing manipulation skills across benchmarks and robot embodiments.</p>
-            <a id="version-paper" class="subtle-link">Read the paper</a>
-          </article>
-          <article class="version current">
-            <span class="version-status">Current</span>
-            <h3>Preview</h3>
-            <p>A separate robot-use agent implementation and the local RoboDojo pilot shown here.</p>
-            <a class="subtle-link" href="#results">See pilot results</a>
-          </article>
-          <article class="version">
-            <span class="version-status">Coming soon</span>
-            <h3>Release</h3>
-            <p>Public release of the Preview implementation and its companion dataset.</p>
-          </article>
-        </div>
-
-        <div class="credits" id="credits">
+        <header class="section-heading"><h2 id="credits-title">About this preview</h2></header>
+        <div class="credits">
           <div>
             <h3>Authors &amp; contributions</h3>
             <dl class="byline">
-              <div><dt>V1 paper</dt><dd id="paper-authors"></dd></div>
-              <div><dt>Preview</dt><dd id="preview-authors"></dd></div>
+              <div><dt>Preview authors</dt><dd id="preview-authors"></dd></div>
             </dl>
             <p id="contributions"></p>
           </div>
           <div>
             <h3>Citation</h3>
-            <details class="citation">
-              <summary>V1 paper BibTeX</summary>
-              <pre id="bibtex"></pre>
-            </details>
             <p id="preview-citation"></p>
           </div>
         </div>
@@ -166,7 +140,7 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap"><span data-site-name></span><a href="#top">Back to top</a></div>
+    <div class="wrap"><span data-brand>UniCraft</span><a href="./concept/">Read the Proof of Concept</a></div>
   </footer>
 
   <dialog id="episode-dialog" aria-labelledby="episode-title">
@@ -181,6 +155,6 @@
       <p class="player-note" id="player-note" role="status"></p>
     </div>
   </dialog>
-  <noscript><p class="noscript">JavaScript is required to load the pilot scores and rollout gallery. <a href="https://arxiv.org/abs/2611.26376">Read the V1 paper</a>.</p></noscript>
+  <noscript><p class="noscript">JavaScript is required to load the pilot scores and rollout gallery. <a href="./concept/">Read the Proof of Concept</a>.</p></noscript>
 </body>
 </html>

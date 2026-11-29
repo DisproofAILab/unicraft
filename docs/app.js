@@ -32,31 +32,15 @@ let episodes = [];
 let page = 0;
 
 function fillProject() {
-  document.title = site.name;
-  document.querySelectorAll("[data-site-name]").forEach((node) => { node.textContent = site.name; });
   get("method").textContent = site.method;
   get("pilot-status").textContent = site.status;
   get("protocol-link").href = site.protocolUrl;
   get("demo-image").src = site.demo.image;
   get("demo-image").alt = site.demo.alt;
-  get("paper-title").textContent = site.paper.title;
-  get("version-paper").href = site.paper.url;
-  get("paper-authors").textContent = site.paper.authors.join(", ");
   get("preview-authors").textContent = site.previewAuthors.join(", ");
   get("contributions").textContent = site.previewContributions ?? "Preview contribution details coming soon.";
   get("preview-citation").textContent = site.previewCitation ?? "Preview citation coming soon.";
-  get("bibtex").textContent = [
-    "@misc{wang2026alignmentdrivesreuselearning,",
-    `  title={${site.paper.title}},`,
-    `  author={${site.paper.authors.join(" and ")}},`,
-    `  year={${site.paper.year}},`,
-    `  eprint={${site.paper.arxiv}},`,
-    "  archivePrefix={arXiv},",
-    "  primaryClass={cs.RO},",
-    "}",
-  ].join("\n");
-
-  for (const [name, url] of [["Paper", site.paper.url], ["Code", site.codeUrl], ["Dataset", site.datasetUrl]]) {
+  for (const [name, url] of [["Paper", "./concept/"], ["Code", site.codeUrl], ["Dataset", site.datasetUrl]]) {
     const item = element("li");
     if (url) {
       const link = element("a", name);

@@ -37,12 +37,17 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .topbar nav { gap: clamp(1rem, 3vw, 2.4rem); }
 .topbar nav a { text-decoration: none; font-size: .91rem; font-weight: 600; color: #dce8df; }
 .topbar nav a:hover { color: var(--mint); }
+.topbar nav a[aria-current="page"] { color: var(--mint); text-decoration: underline; text-underline-offset: .48em; }
 .hero { padding-block: clamp(2.85rem, 6.2vw, 5.8rem); }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.18fr; align-items: center; gap: clamp(2rem, 5vw, 5.5rem); }
-.eyebrow { display: flex; gap: .65rem; align-items: center; color: #d2e4d3; font: 600 .85rem/1.45 var(--mono); }
-.eyebrow span { width: .48rem; height: .48rem; border-radius: 50%; background: var(--mint); flex: none; }
-h1 { margin-top: .85rem; font-size: clamp(3.6rem, 6.4vw, 6.1rem); font-weight: 650; line-height: .98; letter-spacing: -.055em; text-wrap: balance; }
+.release-meta { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; color: #d2e4d3; font: 600 .85rem/1.45 var(--mono); }
+.release-meta span { color: var(--mint); }
+.release-title { margin-top: .85rem; font-size: clamp(2.2rem, 4.6vw, 3.5rem); font-weight: 650; line-height: 1.01; letter-spacing: -.057em; overflow-wrap: anywhere; }
+.concept-title { font-size: clamp(2.25rem, 6vw, 5rem); }
 .method { max-width: 31rem; margin-top: 1.45rem; color: #d0ded6; font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.58; }
+.paper-title { max-width: 55rem; margin-top: 1.15rem; font-size: clamp(1.13rem, 2.4vw, 1.65rem); font-weight: 600; color: #edf8ef; }
+.concept-lead { max-width: 43rem; margin-top: .65rem; }
+.paper-authors { margin-top: .75rem; color: var(--night-muted); font-size: .96rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 43px; border: 1px solid transparent; border-radius: 7px; padding: .53rem .88rem; text-decoration: none; font-size: .9rem; font-weight: 700; line-height: 1.25; }
 .primary { background: var(--mint); color: #162416; }
@@ -117,21 +122,24 @@ h2 { font-size: clamp(2.05rem, 4vw, 3.25rem); font-weight: 680; line-height: 1.0
 .pager:hover:not(:disabled) { background: #eaf4eb; }
 .pager:disabled { color: #687a70; background: #f3f6f3; }
 .empty-state, .gallery-loading { padding: 1rem 1.05rem; color: var(--muted); }
-.version-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
-.version { border: 1px solid var(--line); border-radius: 10px; background: var(--white); padding: clamp(1rem, 2.4vw, 1.5rem); }
-.version.current { border-color: #93b5a0; background: #eaf3ec; }
-.version h3 { margin: .38rem 0 .46rem; font-size: 1.75rem; line-height: 1.15; letter-spacing: -.04em; }
-.version p { color: var(--muted); line-height: 1.48; }
-.version-status { font: .83rem/1.4 var(--mono); color: var(--pine); }
-.version-detail { font-size: .89rem; margin-top: .45rem; }
-.version .subtle-link { display: inline-block; margin-top: .72rem; }
-.credits { margin-top: 2rem; padding-top: 1.55rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.paper-table { overflow-x: auto; margin-top: 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.paper-table table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.paper-table caption { text-align: left; background: #eaf2ec; font-weight: 700; }
+.paper-table caption, .paper-table th, .paper-table td { padding: .72rem clamp(.56rem, 2vw, 1.04rem); }
+.paper-table th, .paper-table td { text-align: left; border-top: 1px solid var(--line); vertical-align: top; }
+.paper-table thead { background: #f3f7f3; color: var(--muted); }
+.paper-table td:last-child { font-weight: 700; color: var(--pine); font-variant-numeric: tabular-nums; }
+.paper-table small { display: block; color: var(--muted); font-size: .84em; }
+.generalization-table table { min-width: 29rem; }
+.generalization-table td:last-child { color: inherit; font-weight: inherit; }
+.generalization-table td { font-variant-numeric: tabular-nums; }
+.credits { padding-top: 1.55rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
 .credits h3 { font-size: 1.12rem; margin-bottom: .55rem; }
 .credits p, .credits dd { font-size: .91rem; color: var(--muted); }
 .byline div { display: flex; flex-wrap: wrap; gap: .12rem .63rem; }
 .byline dt, .citation summary { font-size: .91rem; font-weight: 700; }
 .credits p { margin-top: .6rem; }
-.citation summary { width: max-content; cursor: pointer; }
+.citation summary { width: max-content; margin-top: .45rem; cursor: pointer; }
 .citation pre { margin: .45rem 0; padding: .7rem; border-radius: 6px; background: #eaf1eb; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
 .foot .wrap { display: flex; min-height: 69px; justify-content: space-between; align-items: center; gap: 1rem; font-size: .87rem; }
 .foot a { color: #d6e7da; }
@@ -161,7 +169,7 @@ dialog::backdrop { background: #0c211cca; }
   .wrap { width: calc(100% - 36px); }
   .topbar { min-height: 63px; }
   .hero-grid { grid-template-columns: 1fr; }
-  h1 { text-wrap: pretty; }
+  .release-title { font-size: clamp(2.2rem, 7.8vw, 3.7rem); }
   .hero { padding-block: 2.55rem; }
   .demo-frame { aspect-ratio: 1.45; }
   .section-heading { flex-wrap: wrap; }
@@ -176,14 +184,12 @@ dialog::backdrop { background: #0c211cca; }
   .episode-score { grid-column: 3; grid-row: 2; }
   .episode-row .outcome { grid-column: 3; grid-row: 1; justify-self: end; }
   .mobile-label { display: block; font: .76rem/1.25 var(--sans); color: var(--muted); }
-  .version-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 430px) {
   .topbar { flex-wrap: wrap; gap: .49rem 1rem; padding-block: .67rem; }
   .topbar nav { margin-left: auto; gap: .88rem; }
   .topbar nav a, .wordmark { font-size: .87rem; }
   .brand-mark { width: .8rem; height: 1rem; border-width: 0 3px 3px; }
-  h1 { font-size: clamp(2.85rem, 11vw, 3.6rem); }
   .metrics { grid-template-columns: 1fr 1fr; }
   .metric { padding: .77rem .79rem; }
   .metric:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); }

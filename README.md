@@ -1,6 +1,6 @@
 # Project website
 
-The English solution preview is a static, dependency-free site. The versioned website is in `docs/`. Edit [docs/site.config.js](docs/site.config.js) to change the project name, links, authors, or release placeholders.
+The English project site is static and dependency-free. The default page in `docs/` is the Agent Preview. The Proof of Concept paper and its results are at `docs/concept/`. Edit [docs/site.config.js](docs/site.config.js) to change the release names and dates, links, authors, or release placeholders.
 
 ## Local preview
 
