@@ -38,7 +38,6 @@ function fillProject() {
   get("demo-image").src = site.demo.image;
   get("demo-image").alt = site.demo.alt;
   get("preview-authors").textContent = new Intl.ListFormat("en", { type: "conjunction" }).format(site.previewAuthors);
-  get("contributions").textContent = site.previewContributions ?? "Preview contribution details coming soon.";
   get("preview-citation").textContent = site.previewCitation ?? "Preview citation coming soon.";
   for (const [name, url] of [["Paper", "./concept/"], ["Code", site.codeUrl], ["Dataset", site.datasetUrl]]) {
     const item = element("li");

@@ -15,7 +15,6 @@ export const site = {
     url: "https://arxiv.org/abs/2611.26376v1",
   },
   previewCitation: null,
-  previewContributions: null,
   codeUrl: null,
   datasetUrl: null,
   // Set to the Dataset's stable resolve URL when the camera files are published.

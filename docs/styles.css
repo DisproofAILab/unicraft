@@ -133,12 +133,8 @@ h2 { font-size: clamp(2.05rem, 4vw, 3.25rem); font-weight: 680; line-height: 1.0
 .generalization-table table { min-width: 29rem; }
 .generalization-table td:last-child { color: inherit; font-weight: inherit; }
 .generalization-table td { font-variant-numeric: tabular-nums; }
-.credits { padding-top: 1.55rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
-.credits h3 { font-size: 1.12rem; margin-bottom: .55rem; }
-.credits p, .credits dd { font-size: .91rem; color: var(--muted); }
-.citation summary { font-size: .91rem; font-weight: 700; }
-.credits p { margin-top: .6rem; }
-.citation summary { width: max-content; margin-top: .45rem; cursor: pointer; }
+.citation { max-width: 52rem; }
+.citation summary { width: max-content; margin-top: .45rem; cursor: pointer; font-size: .91rem; font-weight: 700; }
 .citation pre { margin: .45rem 0; padding: .7rem; border-radius: 6px; background: #eaf1eb; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
 .foot .wrap { display: flex; min-height: 69px; justify-content: space-between; align-items: center; gap: 1rem; font-size: .87rem; }
 .foot a { color: #d6e7da; }
@@ -197,7 +193,6 @@ dialog::backdrop { background: #0c211cca; }
   .dimension-details { font-size: .81rem; }
   .filters { gap: .6rem; padding: .8rem; }
   .filters input, .filters select { font-size: .94rem; }
-  .credits { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

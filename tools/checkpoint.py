@@ -11,7 +11,7 @@ DEFAULT_CHECKPOINT = (
     ROOT.parent / "UniCraft-runs/robodojo-v2-l40s-20261128/native-checkpoints"
 )
 MANIFEST = ROOT / "docs/data/pilot.json"
-BATCH = "L40S pilot"
+BATCH = "Local pilot"
 CAMERAS = ("head", "left_wrist", "right_wrist")
 
 # RoboDojo scripts/internal/summarize_result.py at c3af1ac6ad7302c0c09d17f4b050fd3a5c68c921.
