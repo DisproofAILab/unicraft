@@ -47,7 +47,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .method { max-width: 31rem; margin-top: 1.45rem; color: #d0ded6; font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.58; }
 .paper-title { max-width: 55rem; margin-top: 1.15rem; font-size: clamp(1.13rem, 2.4vw, 1.65rem); font-weight: 600; color: #edf8ef; }
 .concept-lead { max-width: 43rem; margin-top: .65rem; }
-.paper-authors { margin-top: .75rem; color: var(--night-muted); font-size: .96rem; }
+.release-authors { margin-top: .75rem; color: var(--night-muted); font-size: .96rem; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.65rem; }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 43px; border: 1px solid transparent; border-radius: 7px; padding: .53rem .88rem; text-decoration: none; font-size: .9rem; font-weight: 700; line-height: 1.25; }
 .primary { background: var(--mint); color: #162416; }
@@ -136,8 +136,7 @@ h2 { font-size: clamp(2.05rem, 4vw, 3.25rem); font-weight: 680; line-height: 1.0
 .credits { padding-top: 1.55rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
 .credits h3 { font-size: 1.12rem; margin-bottom: .55rem; }
 .credits p, .credits dd { font-size: .91rem; color: var(--muted); }
-.byline div { display: flex; flex-wrap: wrap; gap: .12rem .63rem; }
-.byline dt, .citation summary { font-size: .91rem; font-weight: 700; }
+.citation summary { font-size: .91rem; font-weight: 700; }
 .credits p { margin-top: .6rem; }
 .citation summary { width: max-content; margin-top: .45rem; cursor: pointer; }
 .citation pre { margin: .45rem 0; padding: .7rem; border-radius: 6px; background: #eaf1eb; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
