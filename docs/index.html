@@ -14,13 +14,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="./assets/mark.png">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=dcc0d544">
   <script>
     if (["#results", "#gallery", "#credits"].includes(location.hash)) {
       location.replace("/disproofrua/" + location.search + location.hash);
     }
   </script>
-  <script type="module" src="./concept/paper.js"></script>
+  <script type="module" src="./concept/paper.js?v=e7458095"></script>
 </head>
 <body data-release="concept">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +30,7 @@
       <nav aria-label="Project">
         <a href="#method">Method</a>
         <a href="#generalization">Results</a>
+        <a href="#citation">Citation</a>
       </nav>
     </div>
   </header>
@@ -37,9 +38,30 @@
   <main id="main">
     <section class="hero" aria-labelledby="paper-title">
       <div class="wrap">
-        <p class="kicker release-name" data-release-name>unicraft-poc-20261119</p>
-        <h1 class="concept-title" id="paper-title">Alignment Drives Reuse</h1>
-        <p class="paper-subtitle" id="paper-subtitle">Learning Generalizable Robot-Use Agents from Heterogeneous Experience</p>
+        <div class="hero-copy">
+          <p class="release-name" data-release-name>unicraft-poc-20261119</p>
+          <h1 id="paper-title">Alignment Drives <span class="title-accent">Reuse</span></h1>
+          <p class="paper-subtitle" id="paper-subtitle">Learning Generalizable Robot-Use Agents from Heterogeneous Experience</p>
+          <p class="hero-lead">Robot experience is fragmented by differences in embodiments, task formats, geometric conventions and action interfaces. UniCraft aligns these settings so that one shared skillset and orchestration policy can be refined from interaction feedback across benchmarks and robots, without demonstrations or model weight updates.</p>
+          <nav class="hero-actions" aria-label="Project resources">
+            <a class="resource-button resource-primary" data-paper-link href="https://arxiv.org/abs/2611.26376v1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3.75h8l4 4v12.5H6zM14 3.75v4h4M9 12h6m-6 3.5h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Paper
+            </a>
+            <button class="resource-button" type="button" disabled aria-describedby="code-status" title="Code is not public yet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-12-4 14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Code
+            </button>
+            <span class="visually-hidden" id="code-status">Code is not public yet.</span>
+            <a class="resource-button" data-dataset-link href="https://huggingface.co/datasets/DisproofAILab/disproofrua-robodojo-pilot" aria-describedby="dataset-scope">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.75"/><path d="M5 5.5v13c0 1.52 3.13 2.75 7 2.75s7-1.23 7-2.75v-13M5 12c0 1.52 3.13 2.75 7 2.75s7-1.23 7-2.75"/></svg>
+              DataSet
+            </a>
+          </nav>
+          <p class="resource-note" id="dataset-scope">DataSet links to the separate DisproofRUA RoboDojo pilot recordings.</p>
+          <p class="release-authors" id="paper-authors">Ziyue Wang, Yaopeng Yang, Liyi Zhou</p>
+          <a class="hero-jump" href="#method">Explore the method <span aria-hidden="true">↓</span></a>
+        </div>
 
         <figure class="flow" aria-labelledby="flow-caption">
           <p class="flow-head">Learn<small>3 benchmarks · 6 robots</small></p>
@@ -78,17 +100,6 @@
           <figcaption id="flow-caption" class="visually-hidden">Experience from six training robots across three benchmarks passes through an aligned interface into one shared skillset and orchestration policy. The frozen result transfers zero-shot to new robots, benchmarks and agent models.</figcaption>
         </figure>
 
-        <div class="hero-intro">
-          <p class="lead concept-lead">Robot experience is fragmented by differences in embodiments, task formats, geometric conventions and action interfaces. UniCraft aligns these settings so that one shared skillset and orchestration policy can be refined from interaction feedback across benchmarks and robots, without demonstrations or model weight updates.</p>
-          <div>
-            <p class="release-authors" id="paper-authors"></p>
-            <div class="hero-actions">
-              <a data-paper-link href="https://arxiv.org/abs/2611.26376v1">Paper (arXiv)</a>
-              <a href="#method">Method</a>
-              <a href="#generalization">Results</a>
-            </div>
-          </div>
-        </div>
         <dl class="metrics fact-row">
           <div class="metric"><dt>Source benchmarks</dt><dd>3</dd></div>
           <div class="metric"><dt>Training embodiments</dt><dd>6</dd></div>
@@ -98,178 +109,196 @@
       </div>
     </section>
 
-    <section class="section" id="method" aria-labelledby="method-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="method-title">Method</h2>
-            <p>Three stages: align heterogeneous settings, learn a shared programmatic repository from batched feedback, then freeze it and reuse it online.</p>
+    <div class="wrap paper-layout">
+      <aside class="section-index">
+        <nav aria-label="On this page">
+          <p>On this page</p>
+          <ol>
+            <li><a href="#method"><span aria-hidden="true">01</span> Method</a></li>
+            <li><a href="#setup"><span aria-hidden="true">02</span> Training setup</a></li>
+            <li><a href="#generalization"><span aria-hidden="true">03</span> Generalization</a></li>
+            <li><a href="#transfer"><span aria-hidden="true">04</span> Zero-shot transfer</a></li>
+            <li><a href="#limitations"><span aria-hidden="true">05</span> Limitations</a></li>
+            <li><a href="#citation"><span aria-hidden="true">06</span> Citation</a></li>
+          </ol>
+        </nav>
+      </aside>
+      <div class="paper-body">
+        <section class="section" id="method" aria-labelledby="method-title">
+          <div class="wrap">
+            <header class="section-heading">
+              <div>
+                <h2 id="method-title">Method</h2>
+                <p>Three stages: align heterogeneous settings, learn a shared programmatic repository from batched feedback, then freeze it and reuse it online.</p>
+              </div>
+              <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S3">Paper §3</a>
+            </header>
+            <ol class="stages">
+              <li>
+                <span class="stage-no">1</span>
+                <h3>Align</h3>
+                <p><strong>Geometry.</strong> Scene entities are typed objects with image boxes and measured position and extent, in one episode-local frame with a fixed upward z-axis. Gripper orientation follows a shared approach and jaw-closing convention.</p>
+                <p><strong>Execution contracts.</strong> Each action interface has a signature, a frame and unit convention, and a completion check on the device’s measured outcome. Adapters bind it to the native robot, so skill code holds no frame, unit or kinematic constant.</p>
+                <p><strong>Cases and budgets.</strong> Every benchmark task becomes a canonical case of instruction and success criteria, embodiment, scene and initial state. The native checker decides success, and the step budget is twice the reference execution length.</p>
+              </li>
+              <li>
+                <span class="stage-no">2</span>
+                <h3>Learn</h3>
+                <p>Cases run in batches. Native outcomes, execution traces and step counts go to a <strong>Reviser</strong>, an LLM that diagnoses shared failure mechanisms and proposes changes to skills, action interfaces, library functions or the orchestration policy.</p>
+                <p>A change is kept only if it causes <strong>no regression</strong> on any verification case and improves at least one. Step efficiency breaks ties. The agent model and adapter bindings stay fixed.</p>
+              </li>
+              <li>
+                <span class="stage-no">3</span>
+                <h3>Reuse</h3>
+                <p>The final repository is frozen. Online, the policy guides the agent to write Python programs from the instruction and interaction history. Each program composes skill calls and branches on their results; outputs, exceptions and new observations inform the next program.</p>
+                <p>For a new robot, only device parameters and adapter bindings change. The skills transfer as they are.</p>
+              </li>
+            </ol>
+
+            <dl class="glossary">
+              <div><dt>Skill</dt><dd>An executable procedure combining library computations, action calls and outcome checks. It makes no LLM or VLM calls.</dd></div>
+              <div><dt>Library function</dt><dd>A reusable computation on observations and device parameters. It issues no device commands.</dd></div>
+              <div><dt>Action interface</dt><dd>A sensing or control operation with a signature, a frame and unit convention, and a completion predicate on the measured outcome.</dd></div>
+              <div><dt>Adapter</dt><dd>Binds each interface to a native implementation. Replacing a measured value with a commanded one violates the contract.</dd></div>
+              <div><dt>Orchestration policy</dt><dd>Guides the agent model in writing programs that compose skills during a rollout.</dd></div>
+              <div><dt>Agent harness</dt><dd>Codex runs each rollout against a frozen snapshot that exposes skills and device APIs as a Python package.</dd></div>
+            </dl>
           </div>
-          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S3">Paper §3</a>
-        </header>
-        <ol class="stages">
-          <li>
-            <span class="stage-no">1</span>
-            <h3>Align</h3>
-            <p><strong>Geometry.</strong> Scene entities are typed objects with image boxes and measured position and extent, in one episode-local frame with a fixed upward z-axis. Gripper orientation follows a shared approach and jaw-closing convention.</p>
-            <p><strong>Execution contracts.</strong> Each action interface has a signature, a frame and unit convention, and a completion check on the device’s measured outcome. Adapters bind it to the native robot, so skill code holds no frame, unit or kinematic constant.</p>
-            <p><strong>Cases and budgets.</strong> Every benchmark task becomes a canonical case of instruction and success criteria, embodiment, scene and initial state. The native checker decides success, and the step budget is twice the reference execution length.</p>
-          </li>
-          <li>
-            <span class="stage-no">2</span>
-            <h3>Learn</h3>
-            <p>Cases run in batches. Native outcomes, execution traces and step counts go to a <strong>Reviser</strong>, an LLM that diagnoses shared failure mechanisms and proposes changes to skills, action interfaces, library functions or the orchestration policy.</p>
-            <p>A change is kept only if it causes <strong>no regression</strong> on any verification case and improves at least one. Step efficiency breaks ties. The agent model and adapter bindings stay fixed.</p>
-          </li>
-          <li>
-            <span class="stage-no">3</span>
-            <h3>Reuse</h3>
-            <p>The final repository is frozen. Online, the policy guides the agent to write Python programs from the instruction and interaction history. Each program composes skill calls and branches on their results; outputs, exceptions and new observations inform the next program.</p>
-            <p>For a new robot, only device parameters and adapter bindings change. The skills transfer as they are.</p>
-          </li>
-        </ol>
+        </section>
 
-        <dl class="glossary">
-          <div><dt>Skill</dt><dd>An executable procedure combining library computations, action calls and outcome checks. It makes no LLM or VLM calls.</dd></div>
-          <div><dt>Library function</dt><dd>A reusable computation on observations and device parameters. It issues no device commands.</dd></div>
-          <div><dt>Action interface</dt><dd>A sensing or control operation with a signature, a frame and unit convention, and a completion predicate on the measured outcome.</dd></div>
-          <div><dt>Adapter</dt><dd>Binds each interface to a native implementation. Replacing a measured value with a commanded one violates the contract.</dd></div>
-          <div><dt>Orchestration policy</dt><dd>Guides the agent model in writing programs that compose skills during a rollout.</dd></div>
-          <div><dt>Agent harness</dt><dd>Codex runs each rollout against a frozen snapshot that exposes skills and device APIs as a Python package.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section" id="setup" aria-labelledby="setup-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="setup-title">Training setup</h2>
-            <p>300 task–embodiment pairs over three epochs: 900 cases, three executions each. Every epoch has six batches, each followed by one revision.</p>
+        <section class="section" id="setup" aria-labelledby="setup-title">
+          <div class="wrap">
+            <header class="section-heading">
+              <div>
+                <h2 id="setup-title">Training setup</h2>
+                <p>300 task–embodiment pairs over three epochs: 900 cases, three executions each. Every epoch has six batches, each followed by one revision.</p>
+              </div>
+              <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.SS1">Paper §4.1</a>
+            </header>
+            <div class="paper-table" role="region" aria-label="Source benchmarks" tabindex="0">
+              <table>
+                <caption>Source benchmarks</caption>
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">Tasks</th><th scope="col">Embodiments</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">LIBERO-90</th><td>90</td><td>Fixed Panda</td></tr>
+                  <tr><th scope="row">RoboCasa365 pretraining</th><td>50</td><td>Panda + Omron mobile base</td></tr>
+                  <tr><th scope="row">RoboTwin 2.0, hard setting</th><td>40 of 50</td><td>Aloha-AgileX, dual Franka, dual Piper, dual UR5 + WSG</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="scoring-note">Agent models: GPT-6 Astra, Gemini 3.8 Flash and DeepSeek-V4.1-Flash<a class="fn-mark" href="#deepseek-note" aria-label="See note on DeepSeek">*</a>, all at high reasoning effort. Each learned its own repository; about 39% of proposed revisions were retained.</p>
+            <p class="scoring-note disclosure" id="deepseek-note"><span aria-hidden="true">* </span>To comply with University of Sydney policy, all DeepSeek-V4.1-Flash experiments were conducted by Yaopeng Yang (Nanjing University). As with the other agent models, its run started from an empty repository and evolved independently in its own worktree under matched budgets.</p>
           </div>
-          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.SS1">Paper §4.1</a>
-        </header>
-        <div class="paper-table">
-          <table>
-            <caption>Source benchmarks</caption>
-            <thead><tr><th scope="col">Benchmark</th><th scope="col">Tasks</th><th scope="col">Embodiments</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">LIBERO-90</th><td>90</td><td>Fixed Panda</td></tr>
-              <tr><th scope="row">RoboCasa365 pretraining</th><td>50</td><td>Panda + Omron mobile base</td></tr>
-              <tr><th scope="row">RoboTwin 2.0, hard setting</th><td>40 of 50</td><td>Aloha-AgileX, dual Franka, dual Piper, dual UR5 + WSG</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="scoring-note">Agent models: GPT-6 Astra, Gemini 3.8 Flash and DeepSeek-V4.1-Flash<a class="fn-mark" href="#deepseek-note" aria-label="See note on DeepSeek">*</a>, all at high reasoning effort. Each learned its own repository; about 39% of proposed revisions were retained.</p>
-        <p class="scoring-note disclosure" id="deepseek-note"><span aria-hidden="true">* </span>To comply with University of Sydney policy, all DeepSeek-V4.1-Flash experiments were conducted by Yaopeng Yang (Nanjing University). As with the other agent models, its run started from an empty repository and evolved independently in its own worktree under matched budgets.</p>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" id="generalization" aria-labelledby="generalization-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="generalization-title">Generalization</h2>
-            <p>Full-task success on unseen scenarios and held-out tasks, against prior policies and agents.</p>
+        <section class="section" id="generalization" aria-labelledby="generalization-title">
+          <div class="wrap">
+            <header class="section-heading">
+              <div>
+                <h2 id="generalization-title">Generalization</h2>
+                <p>Full-task success on unseen scenarios and held-out tasks, against prior policies and agents.</p>
+              </div>
+              <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.T2">Paper Table 2</a>
+            </header>
+            <p class="table-hint">Scroll to see all columns <span aria-hidden="true">→</span></p>
+          <div class="paper-table generalization-table" role="region" aria-label="Full-task success table" tabindex="0">
+              <table>
+                <caption>Full-task success (%)</caption>
+                <thead><tr><th scope="col">Method</th><th scope="col">LIBERO-PRO</th><th scope="col">RoboTwin 2.0</th><th scope="col">RoboCasa365</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">π0.5</th><td>59.00</td><td>46.00</td><td>10.63</td></tr>
+                  <tr><th scope="row">X-VLA</th><td>96.00</td><td>10.00</td><td>—</td></tr>
+                  <tr><th scope="row">OpenVLA-OFT</th><td>47.00</td><td>—</td><td>—</td></tr>
+                  <tr><th scope="row">MotorMind</th><td>9.00</td><td>—</td><td>—</td></tr>
+                  <tr><th scope="row">GPT-GEAR</th><td>—</td><td>10.00</td><td>3.00</td></tr>
+                  <tr><th scope="row">CaP-Agent0</th><td>18.00</td><td>—</td><td>—</td></tr>
+                  <tr><th scope="row">OpenRUA</th><td>30.00</td><td>—</td><td>3.75</td></tr>
+                  <tr><th scope="row">TinyAstral</th><td>62.00</td><td>64.00</td><td>—</td></tr>
+                  <tr><th scope="row">ASPIRE</th><td>62.00</td><td>—</td><td>—</td></tr>
+                  <tr class="ours"><th scope="row">UniCraft · GPT-6 Astra</th><td>86.00</td><td>89.25</td><td>37.50</td></tr>
+                  <tr class="ours"><th scope="row">UniCraft · Gemini 3.8 Flash</th><td>77.00</td><td>61.25</td><td>19.38</td></tr>
+                  <tr class="ours"><th scope="row">UniCraft · DeepSeek-V4.1-Flash<a class="fn-mark" href="#deepseek-note" aria-label="See note on DeepSeek">*</a></th><td>55.00</td><td>42.00</td><td>6.88</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="scoring-note">X-VLA leads on LIBERO-PRO, but its RoboTwin checkpoint reaches 10%. Over three epochs, pooled success on unseen scenarios and tasks rose by 9–28 points on LIBERO-PRO, 10.8–13.3 on RoboTwin 2.0 and 3.1–14.4 on RoboCasa365, depending on the agent model.</p>
           </div>
-          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.T2">Paper Table 2</a>
-        </header>
-        <div class="paper-table generalization-table" role="region" aria-label="Full-task success table" tabindex="0">
-          <table>
-            <caption>Full-task success (%)</caption>
-            <thead><tr><th scope="col">Method</th><th scope="col">LIBERO-PRO</th><th scope="col">RoboTwin 2.0</th><th scope="col">RoboCasa365</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">π0.5</th><td>59.00</td><td>46.00</td><td>10.63</td></tr>
-              <tr><th scope="row">X-VLA</th><td>96.00</td><td>10.00</td><td>—</td></tr>
-              <tr><th scope="row">OpenVLA-OFT</th><td>47.00</td><td>—</td><td>—</td></tr>
-              <tr><th scope="row">MotorMind</th><td>9.00</td><td>—</td><td>—</td></tr>
-              <tr><th scope="row">GPT-GEAR</th><td>—</td><td>10.00</td><td>3.00</td></tr>
-              <tr><th scope="row">CaP-Agent0</th><td>18.00</td><td>—</td><td>—</td></tr>
-              <tr><th scope="row">OpenRUA</th><td>30.00</td><td>—</td><td>3.75</td></tr>
-              <tr><th scope="row">TinyAstral</th><td>62.00</td><td>64.00</td><td>—</td></tr>
-              <tr><th scope="row">ASPIRE</th><td>62.00</td><td>—</td><td>—</td></tr>
-              <tr class="ours"><th scope="row">UniCraft · GPT-6 Astra</th><td>86.00</td><td>89.25</td><td>37.50</td></tr>
-              <tr class="ours"><th scope="row">UniCraft · Gemini 3.8 Flash</th><td>77.00</td><td>61.25</td><td>19.38</td></tr>
-              <tr class="ours"><th scope="row">UniCraft · DeepSeek-V4.1-Flash<a class="fn-mark" href="#deepseek-note" aria-label="See note on DeepSeek">*</a></th><td>55.00</td><td>42.00</td><td>6.88</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="scoring-note">X-VLA leads on LIBERO-PRO, but its RoboTwin checkpoint reaches 10%. Over three epochs, pooled success on unseen scenarios and tasks rose by 9–28 points on LIBERO-PRO, 10.8–13.3 on RoboTwin 2.0 and 3.1–14.4 on RoboCasa365, depending on the agent model.</p>
-      </div>
-    </section>
+        </section>
 
-    <section class="section results" id="transfer" aria-labelledby="transfer-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="transfer-title">Zero-shot transfer</h2>
-            <p>The skills and orchestration policy learned with GPT-6 Astra are frozen. Native adapters connect them to new robots, benchmarks and agent models.</p>
+        <section class="section results" id="transfer" aria-labelledby="transfer-title">
+          <div class="wrap">
+            <header class="section-heading">
+              <div>
+                <h2 id="transfer-title">Zero-shot transfer</h2>
+                <p>The skills and orchestration policy learned with GPT-6 Astra are frozen. Native adapters connect them to new robots, benchmarks and agent models.</p>
+              </div>
+              <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.SS4">Paper §4.4</a>
+            </header>
+            <dl class="metrics">
+              <div class="metric"><dt>New robot embodiments</dt><dd>4</dd></div>
+              <div class="metric"><dt>Unseen benchmarks</dt><dd>2</dd></div>
+              <div class="metric"><dt>Additional agent models</dt><dd>5</dd></div>
+            </dl>
+            <div class="paper-table" role="region" aria-label="Selected transfer results with GPT-6 Astra" tabindex="0">
+              <table>
+                <caption>Selected transfer results with GPT-6 Astra</caption>
+                <thead><tr><th scope="col">Setting</th><th scope="col">Evaluation setup</th><th scope="col">Success</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">RoboTwin 2.0</th><td>Dual ARX-X5 · 10 held-out tasks · 50 rollouts</td><td>74.0%</td></tr>
+                  <tr><th scope="row">robosuite</th><td>Sawyer, Baxter, and Tiago · 150 rollouts · 2,000 steps</td><td>66.7%</td></tr>
+                  <tr><th scope="row">RoboDojo</th><td>Dual ARX-X5 · 42 tasks · five repeats per task at seed and layout 0</td><td>54.8% <small>(115/210)</small></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="scoring-note">On dual ARX-X5, Astra keeps 83.6% of its learning-time RoboTwin success. On robosuite, GPT-6.1 Sol reached 67.3% with the same frozen skills; doubling the budget to 4,000 steps raised Astra from 66.7% to 83.3%.</p>
+
+            <div class="paper-table" role="region" aria-label="RoboDojo fixed-layout transfer by task group" tabindex="0">
+              <table>
+                <caption>RoboDojo fixed-layout transfer by task group</caption>
+                <thead><tr><th scope="col">Task group</th><th scope="col">Success</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Generalization</th><td>46.7%</td></tr>
+                  <tr><th scope="row">Precision</th><td>62.5%</td></tr>
+                  <tr><th scope="row">Long-Horizon</th><td>42.5%</td></tr>
+                  <tr><th scope="row">Memory</th><td>76.7%</td></tr>
+                  <tr><th scope="row">Open</th><td>55.0%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="scoring-note">These are the paper’s fixed-layout results. The separate <a href="/disproofrua/#results">DisproofRUA project</a> reports its RoboDojo pilot under a different evaluation setup.</p>
           </div>
-          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S4.SS4">Paper §4.4</a>
-        </header>
-        <dl class="metrics">
-          <div class="metric"><dt>New robot embodiments</dt><dd>4</dd></div>
-          <div class="metric"><dt>Unseen benchmarks</dt><dd>2</dd></div>
-          <div class="metric"><dt>Additional agent models</dt><dd>5</dd></div>
-        </dl>
-        <div class="paper-table">
-          <table>
-            <caption>Selected transfer results with GPT-6 Astra</caption>
-            <thead><tr><th scope="col">Setting</th><th scope="col">Evaluation setup</th><th scope="col">Success</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">RoboTwin 2.0</th><td>Dual ARX-X5 · 10 held-out tasks · 50 rollouts</td><td>74.0%</td></tr>
-              <tr><th scope="row">robosuite</th><td>Sawyer, Baxter, and Tiago · 150 rollouts · 2,000 steps</td><td>66.7%</td></tr>
-              <tr><th scope="row">RoboDojo</th><td>Dual ARX-X5 · 42 tasks · five repeats per task at seed and layout 0</td><td>54.8% <small>(115/210)</small></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="scoring-note">On dual ARX-X5, Astra keeps 83.6% of its learning-time RoboTwin success. On robosuite, GPT-6.1 Sol reached 67.3% with the same frozen skills; doubling the budget to 4,000 steps raised Astra from 66.7% to 83.3%.</p>
+        </section>
 
-        <div class="paper-table">
-          <table>
-            <caption>RoboDojo fixed-layout transfer by task group</caption>
-            <thead><tr><th scope="col">Task group</th><th scope="col">Success</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Generalization</th><td>46.7%</td></tr>
-              <tr><th scope="row">Precision</th><td>62.5%</td></tr>
-              <tr><th scope="row">Long-Horizon</th><td>42.5%</td></tr>
-              <tr><th scope="row">Memory</th><td>76.7%</td></tr>
-              <tr><th scope="row">Open</th><td>55.0%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="scoring-note">These are the paper’s fixed-layout results. The separate <a href="/disproofrua/#results">DisproofRUA project</a> reports its RoboDojo pilot under a different evaluation setup.</p>
-      </div>
-    </section>
-
-    <section class="section" id="limitations" aria-labelledby="limitations-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="limitations-title">Limitations</h2>
-            <p>As stated in the paper.</p>
+        <section class="section" id="limitations" aria-labelledby="limitations-title">
+          <div class="wrap">
+            <header class="section-heading">
+              <div>
+                <h2 id="limitations-title">Limitations</h2>
+                <p>As stated in the paper.</p>
+              </div>
+              <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S6">Paper §6</a>
+            </header>
+            <ul class="limits">
+              <li><strong>Simulation only.</strong> All evaluations ran in simulation; physical transfer is future work.</li>
+              <li><strong>Tooling differs across baselines.</strong> UniCraft uses SAM 2.1 for segmentation, while some baselines use other perception stacks. API provider, reasoning setting, step and request budgets, and hardware were matched.</li>
+              <li><strong>Limited budgets.</strong> Six agent models were evaluated at high reasoning effort, and learning was tracked for three of them over three epochs.</li>
+              <li><strong>Untuned design choices.</strong> The revision interval, batches per epoch and evaluation rollouts per case were not systematically tuned.</li>
+            </ul>
           </div>
-          <a class="subtle-link" href="https://arxiv.org/html/2611.26376v1#S6">Paper §6</a>
-        </header>
-        <ul class="limits">
-          <li><strong>Simulation only.</strong> All evaluations ran in simulation; physical transfer is future work.</li>
-          <li><strong>Tooling differs across baselines.</strong> UniCraft uses SAM 2.1 for segmentation, while some baselines use other perception stacks. API provider, reasoning setting, step and request budgets, and hardware were matched.</li>
-          <li><strong>Limited budgets.</strong> Six agent models were evaluated at high reasoning effort, and learning was tracked for three of them over three epochs.</li>
-          <li><strong>Untuned design choices.</strong> The revision interval, batches per epoch and evaluation rollouts per case were not systematically tuned.</li>
-        </ul>
-      </div>
-    </section>
+        </section>
 
-    <section class="section" aria-labelledby="citation-title">
-      <div class="wrap">
-        <header class="section-heading"><h2 id="citation-title">Citation</h2></header>
-        <p><a class="subtle-link" data-paper-link href="https://arxiv.org/abs/2611.26376v1">arXiv:2611.26376v1</a></p>
-        <details class="citation" id="paper-citation" hidden>
-          <summary>BibTeX</summary>
-          <pre id="bibtex"></pre>
-        </details>
+        <section class="section" id="citation" aria-labelledby="citation-title">
+          <div class="wrap">
+            <header class="section-heading"><h2 id="citation-title">Citation</h2></header>
+            <p><a class="subtle-link" data-paper-link href="https://arxiv.org/abs/2611.26376v1">arXiv:2611.26376v1</a></p>
+            <details class="citation" id="paper-citation" hidden>
+              <summary>BibTeX</summary>
+              <pre id="bibtex"></pre>
+            </details>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
 
   <footer class="foot">
