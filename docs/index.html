@@ -2,10 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Agent Preview</title>
+  <title>unicraft-agent-preview-20261129</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A robot-use agent and its local RoboDojo Sim Agent Track pilot, with a multi-camera rollout gallery.">
-  <meta name="theme-color" content="#141c1a">
+  <meta name="description" content="UniCraft Agent is a robot agent that acts on evidence: it writes its own control programs, grounds each step in camera images and measured feedback, and checks motions before executing them. Local RoboDojo Sim Agent Track pilot with 340 scored episodes.">
+  <meta property="og:title" content="unicraft-agent-preview-20261129">
+  <meta property="og:description" content="A robot agent that acts on evidence. Local RoboDojo pilot results and 340 scored rollouts.">
+  <meta property="og:image" content="./assets/fold-clothes.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/png" href="./assets/mark.png">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./release.js"></script>
@@ -15,128 +19,149 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap topbar">
-      <a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true"></span><span data-brand>UniCraft</span></a>
+      <a class="wordmark" href="./" data-brand>UniCraft</a>
       <nav aria-label="Releases">
-        <a href="./" aria-current="page">Agent Preview</a>
-        <a href="./concept/">Proof of Concept</a>
+        <a href="./" aria-current="page" data-release-link="preview">agent-preview-20261129</a>
+        <a href="./concept/" data-release-link="concept">poc-20261119</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" aria-labelledby="title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="release-meta">Solution Preview <span aria-hidden="true">·</span> <time data-release-date></time></p>
-          <h1 class="release-title" id="title" data-release-name>Agent Preview</h1>
-          <p class="release-authors" id="preview-authors"></p>
-          <p class="method" id="method"></p>
-          <div class="hero-actions">
-            <a class="button primary" href="#gallery">Explore rollouts</a>
-            <a class="button outline" href="#results">View pilot results</a>
+      <div class="wrap">
+        <p class="kicker release-name" data-release-name>unicraft-agent-preview-20261129</p>
+        <h1 id="title">A robot agent that acts on evidence</h1>
+        <figure class="flow agent-flow" aria-labelledby="agent-flow-caption">
+          <p class="flow-head">Official inputs<small>no depth, no evaluator scores</small></p>
+          <p class="flow-head flow-head-core">Within each episode</p>
+          <p class="flow-head">To the evaluator<small>RoboDojo Sim Agent Track</small></p>
+          <ul class="flow-list">
+              <li><span>Task instruction</span><small>official detailed text</small></li>
+              <li><span>RGB cameras</span><small>head, left wrist, right wrist</small></li>
+              <li><span>Joint state + gripper pose</span><small>measured after each action</small></li>
+              <li><span>Step budget</span><small>used, limit, remaining</small></li>
+          </ul>
+          <svg class="flow-link" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M0,18.0 C50,18.0 50,150 100,150"/><path class="pulse" d="M0,18.0 C50,18.0 50,150 100,150"/><path class="track" d="M0,106.0 C50,106.0 50,150 100,150"/><path class="pulse" d="M0,106.0 C50,106.0 50,150 100,150"/><path class="track" d="M0,194.0 C50,194.0 50,150 100,150"/><path class="pulse" d="M0,194.0 C50,194.0 50,150 100,150"/><path class="track" d="M0,282.0 C50,282.0 50,150 100,150"/><path class="pulse" d="M0,282.0 C50,282.0 50,150 100,150"/></svg>
+          <div class="flow-core steps-core">
+            <ol class="loop-steps" id="loop-steps">
+                <li><span class="step-no">1</span><span class="step-name">Look</span><span class="step-text">Capture current camera images</span></li>
+                <li class="featured"><span class="step-no">2</span><span class="step-name">Remember</span><span class="step-text">Scene memory and spatial reasoning across views</span></li>
+                <li><span class="step-no">3</span><span class="step-name">Program</span><span class="step-text">Write a Python program for the next subgoal</span></li>
+                <li><span class="step-no">4</span><span class="step-name">Check</span><span class="step-text">Preview the route; cuRobo validates the joints</span></li>
+                <li><span class="step-no">5</span><span class="step-name">Act</span><span class="step-text">Execute on the robot, spending native steps</span></li>
+                <li><span class="step-no">6</span><span class="step-name">Verify</span><span class="step-text">Confirm effects from images and measured state</span></li>
+            </ol>
+            <p class="loop-foot"><span class="loop-icon" aria-hidden="true"></span><span>Repeat until the task is done, or call <code>finish()</code> when no useful action fits the budget</span></p>
           </div>
-          <ul class="resources" id="resources" aria-label="Project resources"></ul>
-        </div>
-        <figure class="demo">
-          <div class="demo-frame">
-            <img id="demo-image" width="640" height="480" fetchpriority="high" alt="">
-            <button type="button" class="demo-trigger" id="demo-trigger" aria-label="Play the representative demo" disabled>
-              <span class="play-icon" aria-hidden="true"></span>
-            </button>
-            <span class="camera-tag">Head camera</span>
-          </div>
-          <figcaption>
-            <div><strong id="demo-task">Representative demo</strong><span id="demo-context"></span></div>
-            <span id="demo-result"></span>
-          </figcaption>
+          <svg class="flow-link" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path class="track" d="M0,150 C50,150 50,18.0 100,18.0"/><path class="pulse" d="M0,150 C50,150 50,18.0 100,18.0"/><path class="track" d="M0,150 C50,150 50,150.0 100,150.0"/><path class="pulse" d="M0,150 C50,150 50,150.0 100,150.0"/><path class="track" d="M0,150 C50,150 50,282.0 100,282.0"/><path class="pulse" d="M0,150 C50,150 50,282.0 100,282.0"/></svg>
+          <ul class="flow-list">
+              <li><span>Joint commands</span><small>standard RoboDojo interface</small></li>
+              <li><span>Native steps</span><small>within the task horizon</small></li>
+              <li><span>Success check</span><small>decided by the evaluator</small></li>
+          </ul>
+          <figcaption id="agent-flow-caption" class="visually-hidden">The agent receives only the official inputs: the task instruction, calibrated RGB cameras, measured robot state and the step budget. Within each episode it repeatedly looks, updates its scene memory, writes a program, checks the motion, acts and verifies, then sends validated joint commands to the RoboDojo evaluator, which decides success.</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <section class="section results" id="results" aria-labelledby="results-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="results-title">Pilot results</h2>
-            <p class="pilot-status" id="pilot-status"></p>
-          </div>
-          <a class="subtle-link" id="protocol-link">RoboDojo protocol</a>
-        </header>
-        <dl class="metrics" id="metrics"></dl>
-        <div class="dimensions" id="dimensions" aria-label="Pilot results by dimension"></div>
-        <p class="scoring-note">The overall score and strict success rate weight each of the four dimensions equally. Strict success uses the evaluator’s binary outcome. Generalization combines standard and randomized layouts.</p>
-      </div>
-    </section>
-
-    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
-      <div class="wrap">
-        <header class="section-heading">
-          <div>
-            <h2 id="gallery-title">Rollout gallery</h2>
-            <p id="gallery-description">Explore the scored episodes from the local pilot.</p>
-          </div>
-          <a class="subtle-link" id="gallery-dataset" hidden>Open team dataset</a>
-        </header>
-        <div class="gallery-panel">
-          <form class="filters" id="filters" role="search" aria-label="Filter rollout gallery">
-            <label class="search-field">Search
-              <input type="search" id="search" placeholder="Task, layout or batch" autocomplete="off">
-            </label>
-            <label>Dimension
-              <select id="dimension"><option value="">All dimensions</option></select>
-            </label>
-            <label>Layout variant
-              <select id="variant">
-                <option value="">All variants</option>
-                <option>Standard</option>
-                <option>Randomized</option>
-              </select>
-            </label>
-            <label>Outcome
-              <select id="outcome">
-                <option value="">All outcomes</option>
-                <option value="success">Strict success</option>
-                <option value="failure">Failure</option>
-              </select>
-            </label>
-          </form>
-          <p id="gallery-loading" class="gallery-loading" role="status">Loading pilot records…</p>
-          <div class="episode-table" id="episode-table" hidden>
-            <div class="episode-head" aria-hidden="true">
-              <span>Task</span><span>Layout</span><span>Batch</span><span>Score / 100</span><span>Outcome</span>
-            </div>
-            <ol class="episode-list" id="episode-list"></ol>
-            <p class="empty-state" id="empty-state" hidden>No episodes match these filters.</p>
-          </div>
-          <div class="pagination">
-            <p id="result-count" role="status"></p>
-            <div>
-              <button class="button pager" id="prev" type="button" disabled>Previous</button>
-              <button class="button pager" id="next" type="button" disabled>Next</button>
-            </div>
+        <div class="hero-grid">
+          <figure class="demo">
+            <video id="demo-video" muted loop playsinline preload="metadata" width="640" height="480"></video>
+            <figcaption>
+              <span><span id="demo-task">Fold clothes</span><span id="demo-context"></span></span>
+              <button type="button" class="text-button" id="demo-trigger" disabled>All camera views</button>
+            </figcaption>
+          </figure>
+          <div class="hero-side">
+            <p class="lead" id="method"></p>
+            <p class="byline" id="preview-authors"></p>
+            <ul class="links" id="resources" aria-label="Project resources"></ul>
+            <dl class="metrics" id="metrics" aria-label="Pilot results"></dl>
+            <p class="status" id="pilot-status"></p>
           </div>
         </div>
-        <p class="dataset-note" id="dataset-note"></p>
+      </div>
+    </section>
+
+    <section class="section" id="results" aria-labelledby="results-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="results-title">Results by dimension</h2>
+          <p>Ten episodes per task across the four scored dimensions of the RoboDojo Sim Agent Track. <a id="protocol-link">Evaluation protocol</a></p>
+        </header>
+        <div class="dimensions" role="table" aria-label="Pilot results by dimension">
+          <div class="dim-row dim-head" role="row">
+            <span role="columnheader">Dimension</span><span role="columnheader">Score</span><span role="columnheader">Strict success</span><span role="columnheader">Tasks</span><span role="columnheader">Episodes</span>
+          </div>
+          <div id="dimensions" role="rowgroup"></div>
+        </div>
+        <p class="note">Each dimension carries equal weight in the overall score and the strict success rate. Strict success is the evaluator’s binary outcome. Generalization tasks use five standard and five randomized layouts.</p>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="gallery-title">Rollouts</h2>
+          <p id="gallery-description">All scored episodes from the pilot.</p>
+          <a id="gallery-dataset" hidden>Dataset</a>
+        </header>
+        <form class="filters" id="filters" role="search" aria-label="Filter rollouts">
+          <label class="search-field"><span>Search</span>
+            <input type="search" id="search" placeholder="Task or layout" autocomplete="off">
+          </label>
+          <label><span>Dimension</span>
+            <select id="dimension"><option value="">All</option></select>
+          </label>
+          <label><span>Layout</span>
+            <select id="variant">
+              <option value="">All</option>
+              <option>Standard</option>
+              <option>Randomized</option>
+            </select>
+          </label>
+          <label><span>Outcome</span>
+            <select id="outcome">
+              <option value="">All</option>
+              <option value="success">Success</option>
+              <option value="failure">Failure</option>
+            </select>
+          </label>
+        </form>
+        <p id="gallery-loading" class="muted" role="status">Loading episodes…</p>
+        <div class="episode-table" id="episode-table" hidden>
+          <div class="episode-head" aria-hidden="true">
+            <span>Task</span><span>Dimension</span><span>Layout</span><span>Score</span><span>Outcome</span>
+          </div>
+          <ol class="episode-list" id="episode-list"></ol>
+          <p class="muted empty-state" id="empty-state" hidden>No episodes match these filters.</p>
+        </div>
+        <div class="pagination">
+          <p id="result-count" role="status"></p>
+          <div>
+            <button class="text-button" id="prev" type="button" disabled>← Previous</button>
+            <button class="text-button" id="next" type="button" disabled>Next →</button>
+          </div>
+        </div>
+        <p class="note" id="dataset-note"></p>
       </div>
     </section>
 
     <section class="section" id="credits" aria-labelledby="citation-title">
       <div class="wrap">
-        <header class="section-heading"><h2 id="citation-title">Citation</h2></header>
-        <p class="scoring-note" id="preview-citation"></p>
+        <header class="section-head"><h2 id="citation-title">Citation</h2></header>
+        <p class="note" id="preview-citation"></p>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap"><span data-brand>UniCraft</span><a href="./concept/">Read the Proof of Concept</a></div>
+    <div class="wrap"><span data-brand>UniCraft</span><a href="./concept/" data-release-link="concept">poc-20261119</a></div>
   </footer>
 
   <dialog id="episode-dialog" aria-labelledby="episode-title">
     <div class="dialog-body">
       <div class="dialog-header">
-        <div><p class="dialog-kicker" id="episode-dimension"></p><h2 id="episode-title"></h2></div>
-        <form method="dialog"><button class="button pager" aria-label="Close episode" type="submit">Close</button></form>
+        <div><p class="kicker" id="episode-dimension"></p><h2 id="episode-title"></h2></div>
+        <form method="dialog"><button class="text-button" aria-label="Close episode" type="submit">Close</button></form>
       </div>
       <dl class="episode-meta" id="episode-meta"></dl>
       <div id="camera-controls" class="camera-controls" role="group" aria-label="Camera view"></div>
@@ -144,6 +169,6 @@
       <p class="player-note" id="player-note" role="status"></p>
     </div>
   </dialog>
-  <noscript><p class="noscript">JavaScript is required to load the pilot scores and rollout gallery. <a href="./concept/">Read the Proof of Concept</a>.</p></noscript>
+  <noscript><p class="noscript">Turn on JavaScript to see the pilot results and rollouts. <a href="./concept/">Proof of Concept</a>.</p></noscript>
 </body>
 </html>

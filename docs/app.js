@@ -35,18 +35,32 @@ function fillProject() {
   get("method").textContent = site.method;
   get("pilot-status").textContent = site.status;
   get("protocol-link").href = site.protocolUrl;
-  get("demo-image").src = site.demo.image;
-  get("demo-image").alt = site.demo.alt;
+  const demoVideo = get("demo-video");
+  demoVideo.poster = site.demo.image;
+  demoVideo.setAttribute("aria-label", site.demo.alt);
+  demoVideo.src = site.demo.clip;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    demoVideo.autoplay = true;
+    demoVideo.play().catch(() => {});
+  } else {
+    demoVideo.controls = true;
+  }
   get("preview-authors").textContent = new Intl.ListFormat("en", { type: "conjunction" }).format(site.previewAuthors);
-  get("preview-citation").textContent = site.previewCitation ?? "Preview citation coming soon.";
-  for (const [name, url] of [["Paper", "./concept/"], ["Code", site.codeUrl], ["Dataset", site.datasetUrl]]) {
+  if (site.previewCitation) {
+    get("preview-citation").textContent = site.previewCitation;
+  } else {
+    const link = element("a", "Proof of Concept paper");
+    link.href = "./concept/";
+    get("preview-citation").append("A citation for this preview is coming soon. Until then, please cite the ", link, ", which shares the project but not the techniques used here.");
+  }
+  for (const [name, url] of [[`Earlier paper (${site.paper.name.replace(/^unicraft-/, "")})`, "./concept/"], ["Code", site.codeUrl], ["Dataset", site.datasetUrl]]) {
     const item = element("li");
     if (url) {
       const link = element("a", name);
       link.href = url;
       item.append(link);
     } else {
-      item.append(element("strong", name), element("small", "Coming soon"));
+      item.append(element("span", `${name} (soon)`, "soon"));
     }
     get("resources").append(item);
   }
@@ -59,32 +73,37 @@ function fillProject() {
 
 function showResults(data) {
   for (const [label, value, unit] of [
-    ["Episodes completed", String(data.episodes.length), `/${data.planned}`],
-    ["Four-dimension score", fixed(data.score), "/100"],
-    ["Strict success rate", fixed(data.success), "%"],
+    ["Overall score", data.score.toFixed(1), "/ 100"],
+    ["Strict success", data.success.toFixed(1), "%"],
+    ["Episodes", String(data.episodes.length), ""],
+    ["Tasks", String(data.tasks), ""],
   ]) {
     const metric = element("div", undefined, "metric");
     const number = element("dd", value);
-    number.append(element("small", unit));
+    if (unit) number.append(element("small", unit));
     metric.append(element("dt", label), number);
     get("metrics").append(metric);
   }
   for (const dimension of data.dimensions) {
-    const card = element("article", undefined, "dimension-card");
-    const meter = element("meter");
-    meter.min = 0;
-    meter.max = 100;
-    meter.value = dimension.score;
-    meter.setAttribute("aria-label", `${dimension.name} score`);
-    card.append(
-      element("h3", dimension.name),
-      element("strong", fixed(dimension.score), "dimension-score"),
-      element("span", "/100", "dimension-denom"),
-      meter,
-      element("p", `${fixed(dimension.success)}% strict success`, "dimension-details"),
-      element("p", `${dimension.tasks} tasks · ${dimension.episodes} episodes`, "dimension-details"),
-    );
-    get("dimensions").append(card);
+    const row = element("div", undefined, "dim-row");
+    row.setAttribute("role", "row");
+    const score = element("span", undefined, "dim-score");
+    const bar = element("span", undefined, "bar");
+    const fill = element("span");
+    fill.style.width = `${dimension.score}%`;
+    bar.append(fill);
+    bar.setAttribute("aria-hidden", "true");
+    score.append(element("strong", dimension.score.toFixed(1)), bar);
+    const cells = [
+      element("span", dimension.name, "dim-name"),
+      score,
+      element("span", `${dimension.success.toFixed(1)}%`, "dim-success"),
+      element("span", String(dimension.tasks), "dim-extra"),
+      element("span", String(dimension.episodes), "dim-extra"),
+    ];
+    for (const cell of cells) cell.setAttribute("role", "cell");
+    row.append(...cells);
+    get("dimensions").append(row);
     get("dimension").append(new Option(dimension.name, dimension.name));
   }
 }
@@ -94,15 +113,12 @@ function makeRow(episode) {
   row.type = "button";
   row.setAttribute("aria-haspopup", "dialog");
   const task = element("span", undefined, "episode-task");
-  task.append(element("strong", taskName(episode.task)), element("small", `${episode.dimension} · ${episode.variant}`));
-  const layout = element("span", undefined, "episode-layout numeric");
-  layout.append(element("span", "Layout", "mobile-label"), layoutId(episode.layout));
-  const batch = element("span", undefined, "episode-batch");
-  batch.append(element("span", "Batch", "mobile-label"), episode.batch);
-  const score = element("span", undefined, "episode-score numeric");
-  score.append(element("span", "Score", "mobile-label"), fixed(episode.score * 100));
-  row.setAttribute("aria-label", `${taskName(episode.task)}, ${episode.variant}, ${episode.dimension}, layout ${layoutId(episode.layout)}, ${episode.batch}, ${fixed(episode.score * 100)} out of 100, ${outcomeText(episode)}`);
-  row.append(task, layout, batch, score, element("span", outcomeText(episode), episode.success ? "outcome success" : "outcome"));
+  task.append(element("span", taskName(episode.task)), element("small", `${episode.variant} layout ${layoutId(episode.layout)}`));
+  const dimension = element("span", episode.dimension, "episode-dimension");
+  const layout = element("span", `${episode.variant} ${layoutId(episode.layout)}`, "episode-layout numeric");
+  const score = element("span", String(Math.round(episode.score * 100)), "episode-score numeric");
+  row.setAttribute("aria-label", `${taskName(episode.task)}, ${episode.variant}, ${episode.dimension}, layout ${layoutId(episode.layout)}, score ${Math.round(episode.score * 100)} out of 100, ${outcomeText(episode)}`);
+  row.append(task, dimension, layout, score, element("span", outcomeText(episode), episode.success ? "outcome" : "outcome failure"));
   row.addEventListener("click", () => openEpisode(episode));
   const item = element("li");
   item.append(row);
@@ -170,7 +186,7 @@ function openEpisode(episode, autoplay = false) {
   const cameras = Object.keys(views);
   dialog.showModal();
   if (!cameras.length) {
-    playerNote.textContent = site.datasetUrl ? "No video is available for this episode." : "Full rollout videos are coming to the team’s Hugging Face Dataset.";
+    playerNote.textContent = site.datasetUrl ? "No video is available for this episode." : "Video for this episode will be released with the dataset.";
     return;
   }
 
@@ -190,7 +206,7 @@ function openEpisode(episode, autoplay = false) {
     playerNote.textContent = "";
   });
   video.addEventListener("error", () => {
-    playerNote.textContent = "Could not load this camera. Choose another view or reopen the episode to retry.";
+    playerNote.textContent = "This camera view could not load. Pick another view, or close and reopen the episode.";
   });
 
   function selectCamera(camera) {
@@ -207,7 +223,7 @@ function openEpisode(episode, autoplay = false) {
   }
 
   for (const camera of cameras) {
-    const button = element("button", cameraNames[camera], "button pager");
+    const button = element("button", cameraNames[camera]);
     button.type = "button";
     button.addEventListener("click", () => selectCamera(camera));
     buttons[camera] = button;
@@ -217,6 +233,7 @@ function openEpisode(episode, autoplay = false) {
 }
 
 dialog.addEventListener("close", () => {
+  if (dialog.open) return;
   const video = playerSlot.querySelector("video");
   if (!video) return;
   video.pause();
@@ -250,12 +267,12 @@ async function initialize() {
     showResults(data);
     wireGallery();
     showGallery();
-    get("gallery-description").textContent = `${data.tasks} tasks, ${data.variants} task variants, and ${episodes.length} scored episodes. Select a row to inspect a rollout.`;
+    get("gallery-description").textContent = `${episodes.length} episodes over ${data.tasks} tasks and ${data.variants} task variants. Select an episode to watch it.`;
     get("dataset-note").textContent = localMedia
-      ? "This local preview plays the original head and wrist camera recordings. Full recordings and trajectories are planned for the team’s Hugging Face Dataset."
+      ? "Local preview: every episode plays its head and wrist camera recordings from the local run."
       : site.datasetUrl
-        ? "Camera recordings and full trajectories are available in the team’s Hugging Face Dataset."
-        : "Full recordings and trajectories are coming to the team’s Hugging Face Dataset.";
+        ? "Every episode plays its head and wrist camera recordings, streamed from the Hugging Face dataset."
+        : "Only the featured episode has video here for now. Full recordings and trajectories will be released with the dataset.";
     get("gallery-loading").hidden = true;
     get("episode-table").hidden = false;
 
@@ -263,16 +280,28 @@ async function initialize() {
     if (demo) {
       const trigger = get("demo-trigger");
       get("demo-task").textContent = taskName(demo.task);
-      get("demo-context").textContent = `Layout ${layoutId(demo.layout)} · ${demo.variant} · ${demo.batch}`;
-      get("demo-result").textContent = `${fixed(demo.score * 100)} / 100`;
-      trigger.setAttribute("aria-label", `Play representative demo: ${taskName(demo.task)}`);
+      get("demo-context").textContent = `${demo.variant.toLowerCase()} layout ${layoutId(demo.layout)}, score ${Math.round(demo.score * 100)}`;
+      trigger.setAttribute("aria-label", `Open all camera views: ${taskName(demo.task)}`);
       trigger.addEventListener("click", () => openEpisode(demo, true));
       trigger.disabled = false;
     }
   } catch (error) {
-    get("gallery-loading").textContent = "Pilot records could not be loaded. Reload the page to retry.";
+    get("gallery-loading").textContent = "The pilot results could not load. Reload the page to try again.";
     console.error(error);
   }
 }
 
+function animateLoop() {
+  const items = [...document.querySelectorAll("#loop-steps li")];
+  if (!items.length || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let active = 0;
+  items[0].classList.add("active");
+  setInterval(() => {
+    items[active].classList.remove("active");
+    active = (active + 1) % items.length;
+    items[active].classList.add("active");
+  }, 1600);
+}
+
+animateLoop();
 initialize();
