@@ -16,10 +16,10 @@ export const site = {
   },
   previewCitation: null,
   codeUrl: null,
-  datasetUrl: "https://huggingface.co/datasets/DisproofAILab/unicraft-robodojo-pilot",
+  datasetUrl: "https://huggingface.co/datasets/DisproofAILab/disproofrua-robodojo-pilot",
   // Pinned to a dataset commit so the videos cannot change under the site.
   // Paths relative to this URL: <episode-id>/<camera>.mp4.
-  datasetMediaBase: "https://huggingface.co/datasets/DisproofAILab/unicraft-robodojo-pilot/resolve/7fe2db5a178c4058a6f2ee898694b1f786df5a03/robodojo-sim-agent-rgb-pilot-2026-11-29",
+  datasetMediaBase: "https://huggingface.co/datasets/DisproofAILab/disproofrua-robodojo-pilot/resolve/7fe2db5a178c4058a6f2ee898694b1f786df5a03/robodojo-sim-agent-rgb-pilot-2026-11-29",
   protocolUrl: "https://robodojo-benchmark.com/leaderboard/protocol?lang=en",
   demo: {
     episodeId: "fold_clothes-003",
